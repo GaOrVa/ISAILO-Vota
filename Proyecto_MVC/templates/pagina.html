@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login y Register - MagtimusPro</title>
+    
+    <link rel="stylesheet" href="../static/css/pagina.css">
+              <link rel="icon" href="C:\Users\STUDENT\Downloads\escudoisailo.png">
+</head>
+<body>
+
+        <main>
+
+            <div class="contenedor__todo">
+                <div class="caja__trasera">
+                    <div class="caja__trasera-login">
+                        <h3>Eres administrador?</h3>
+                        <p>Inicia sesión como administrador</p>
+                        <button id="btn__iniciar-sesion">Iniciar Sesión</button>
+                    </div>
+                    <div class="caja__trasera-register">
+                        <h3>Eres estudiante?</h3>
+                        <p>Inicia sesión como estudiante</p>
+                        <button id="btn__registrarse">Iniciar Sesión</button>
+                    </div>
+                </div>
+
+                <!--Formulario de Login y registro-->
+                <div class="contenedor__login-register">
+                    <!--Login-->
+
+
+                    <form action="../templates/estudiante.html" class="formulario__estud">
+                        <h2>Inicia Estudiante</h2>
+                        <input type="email" placeholder="Correo Electronico" required>
+                        <input type="password" placeholder="Contraseña" required>
+                        <button type="submit">Entrar</button>
+                    </form>
+
+                     <form action="../templates/admin.html" class="formulario__admin">
+                         <h2>Inicia Admin</h2>
+                        <input type="text" placeholder="Correo Electronico" required>
+                        <input type="password" placeholder="Contraseña" required>
+                        <button type="submit">Entrar</button>
+                    </form>
+
+                </div>
+            </div>
+
+        </main>
+
+        <script src="../static/js/pagina.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestionar Candidatos</title>
+  <link rel="stylesheet" href="../static/css/agregarcandidatos.css">
+</head>
+<body>
+
+<!-- Contenedor de alertas -->
+<div id="alert-container" class="alert-container"></div>
+
+<div class="container">
+  <h2 id="main-title"> Gestión de Candidatos</h2>
+  
+  <!-- Loading spinner -->
+  <div id="loading" class="loading" style="display: none;">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div>
+  
+  <!-- Menú principal -->
+  <div id="main-menu" class="menu-buttons" style="display: flex;">
+    <button class="menu-btn" onclick="showRegisterForm()">
+       Registrar Candidato
+    </button>
+    <button class="menu-btn" onclick="showCandidatesList()">
+       Consultar y Editar Candidatos
+    </button>
+  </div>
+
+  <!-- Formulario de registro -->
+  <div id="register-form" class="form-section" style="display: none;">
+    <form onsubmit="registerCandidate(event)">
+      
+  
+      <div class="form-group">
+        <label for="nombre">Nombre del Candidato:</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ingresa el nombre completo" required>
+      </div>
+
+      <div class="form-group">
+        <label for="cargo">Cargo:</label>
+        <select id="cargo" name="cargo" required>
+          <option value="">Selecciona un cargo</option>
+          <option value="personero">Personero Estudiantil</option>
+          <option value="contralor">Contralor Estudiantil</option>
+          <option value="cabildante">Cabildante Estudiantil</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="slogan">Slogan de Campaña:</label>
+        <textarea id="slogan" name="slogan" placeholder="Ingresa el slogan del candidato" rows="3" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="propuestas">Propuestas (opcional):</label>
+        <textarea id="propuestas" name="propuestas" placeholder="Describe las propuestas del candidato" rows="4"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="foto_url">Foto del Candidato (opcional):</label>
+        <input type="text" id="foto_url" name="foto_url" placeholder="Ingresa URL de la foto o escribe 'null' para dejar sin foto">
+        <small style="color: #718096; display: block; margin-top: 5px;">
+           Puedes dejar este campo vacío o escribir "null" si no tienes foto
+        </small>
+      </div>
+
+      <button type="submit">Registrar Candidato</button>
+    </form>
+    <button class="back-btn" onclick="showMainMenu()"> Volver al Menú</button>
+  </div>
+
+  <!-- Lista de candidatos -->
+  <div id="candidates-list" class="candidates-list" style="display: none;">
+    <div class="search-container" style="margin-bottom: 20px;">
+      <input 
+        type="text" 
+        id="search-box" 
+        class="search-box" 
+        placeholder=" Buscar por nombre, cargo..."
+        oninput="searchCandidates()"
+      >
+    </div>
+    
+    <div id="results-counter" class="results-counter"></div>
+    <div id="candidates-container" class="candidates-container">
+      <div class="no-candidates" style="text-align: center; padding: 40px; color: #666;">
+        No hay candidatos registrados
+      </div>
+    </div>
+    <button class="back-btn" onclick="showMainMenu()"> Volver al Menú</button>
+  </div>
+
+  <!-- Formulario de edición -->
+  <div id="edit-form" class="edit-form" style="display: none;">
+    <form onsubmit="updateCandidate(event)">
+      <input type="hidden" id="edit-id">
+      
+      <div class="form-group">
+        <label for="edit-estudiante_id">ID del Estudiante:</label>
+        <input type="number" id="edit-estudiante_id" name="estudiante_id" required>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-nombre">Nombre del Candidato:</label>
+        <input type="text" id="edit-nombre" name="nombre" required>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-cargo">Cargo:</label>
+        <select id="edit-cargo" name="cargo" required>
+          <option value="">Selecciona un cargo</option>
+          <option value="personero">Personero Estudiantil</option>
+          <option value="contralor">Contralor Estudiantil</option>
+          <option value="cabildante">Cabildante Estudiantil</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-slogan">Slogan de Campaña:</label>
+        <textarea id="edit-slogan" name="slogan" rows="3" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-propuestas">Propuestas (opcional):</label>
+        <textarea id="edit-propuestas" name="propuestas" rows="4"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-foto_url">Foto del Candidato (opcional):</label>
+        <input type="text" id="edit-foto_url" name="foto_url" placeholder="URL de la foto o 'null' para sin foto">
+        <small style="color: #718096; display: block; margin-top: 5px;">
+           Deja vacío o escribe "null" para eliminar la foto
+        </small>
+      </div>
+
+      <button type="submit">Actualizar Candidato</button>
+    </form>
+    <button class="back-btn" onclick="showCandidatesList()"> Volver a la Lista</button>
+  </div>
+</div>
+
+<script src="../static/js/agregarcandidatos.js"></script>
+
+</body>
+</html>

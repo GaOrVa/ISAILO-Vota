@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agregar Propuestas - Admin</title>
+  <link rel="stylesheet" href="new.css">
+</head>
+<body>
+
+  <h1>Agregar Propuestas de Candidatos</h1>
+
+  <div class="tabs">
+    <button onclick="mostrarFormulario('personero')" class="active">Personero</button>
+    <button onclick="mostrarFormulario('cabildante')">Cabildante</button>
+    <button onclick="mostrarFormulario('contralor')">Contralor</button>
+  </div>
+
+  <!-- Formularios -->
+  <div id="form-personero" class="formulario active">
+    <h3>Agregar Propuesta - Personero</h3>
+    <input type="text" placeholder="Nombre del Candidato" />
+    <textarea rows="4" placeholder="Escribe la propuesta..."></textarea>
+    <input type="url" placeholder="URL de la foto" />
+    <button type="submit">Guardar Propuesta</button>
+  </div>
+
+  <div id="form-cabildante" class="formulario">
+    <h3>Agregar Propuesta - Cabildante</h3>
+    <input type="text" placeholder="Nombre del Candidato" />
+    <textarea rows="4" placeholder="Escribe la propuesta..."></textarea>
+    <input type="url" placeholder="URL de la foto" />
+    <button type="submit">Guardar Propuesta</button>
+  </div>
+
+  <div id="form-contralor" class="formulario">
+    <h3>Agregar Propuesta - Contralor</h3>
+    <input type="text" placeholder="Nombre del Candidato" />
+    <textarea rows="4" placeholder="Escribe la propuesta..."></textarea>
+    <input type="url" placeholder="URL de la foto" />
+    <button type="submit">Guardar Propuesta</button>
+  </div>
+
+  <a class="volver" href="index.html">← Volver al Menú</a>
+
+  <script>
+    function mostrarFormulario(cargo) {
+      const formularios = document.querySelectorAll('.formulario');
+      const botones = document.querySelectorAll('.tabs button');
+
+      formularios.forEach(f => f.classList.remove('active'));
+      botones.forEach(b => b.classList.remove('active'));
+
+      document.getElementById(`form-${cargo}`).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

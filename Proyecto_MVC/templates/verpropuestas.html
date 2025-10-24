@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ver Propuestas - Sistema Electoral</title>
+    <link rel="stylesheet" href="../static/css/verpropuestas.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Propuestas de Candidatos</h1>
+    
+    <div class="instruction-message">
+      <p>Seleccione un cargo para visualizar las propuestas de los candidatos</p>
+      <p><strong>Podrá revisar las propuestas detalladas de cada aspirante al cargo</strong></p>
+    </div>
+
+    <div class="tabs">
+      <button id="btn-personero" onclick="mostrar('personero')">Personero Estudiantil</button>
+      <button id="btn-cabildante" onclick="mostrar('cabildante')">Cabildante</button>
+      <button id="btn-contralor" onclick="mostrar('contralor')">Contralor</button>
+    </div>
+
+    <div id="personero" class="seccion">
+      <h3>Propuestas para Personero Estudiantil</h3>
+      <div class="candidatos-grid"></div>
+    </div>
+
+    <div id="cabildante" class="seccion">
+      <h3>Propuestas para Cabildante</h3>
+      <div class="candidatos-grid"></div>
+    </div>
+
+    <div id="contralor" class="seccion">
+      <h3>Propuestas para Contralor</h3>
+      <div class="candidatos-grid"></div>
+    </div>
+
+    <a href="index-estudiantes.html" class="back-link">← Volver al Menú Principal</a>
+  </div>
+
+  <script>
+    const candidatos = {
+      personero: [
+        {
+          nombre: "Juan López",
+          propuesta: "Promover más actividades deportivas y recreativas para fomentar la salud y el bienestar estudiantil, incluyendo torneos interclase y nuevas disciplinas deportivas. Implementar espacios de recreación activa durante los descansos y coordinar con el área de educación física para ampliar la oferta deportiva del colegio.",
+          foto: "https://via.placeholder.com/100/A31414/FFFFFF?text=JL"
+        },
+        {
+          nombre: "Camila Torres",
+          propuesta: "Mejorar la comunicación entre estudiantes y directivas creando un buzón de sugerencias digital y reuniones trimestrales con representantes de cada curso. Establecer canales de comunicación directa y transparente que permitan a los estudiantes expresar sus inquietudes y participar activamente en las decisiones institucionales.",
+          foto: "https://via.placeholder.com/100/A31414/FFFFFF?text=CT"
+        }
+      ],
+      cabildante: [
+        {
+          nombre: "Sofía Ramírez",
+          propuesta: "Gestionar más recursos para las artes y la cultura, organizando talleres de música, teatro y pintura, y promoviendo la creación de un club de lectura. Fomentar la expresión artística estudiantil a través de festivales culturales y espacios creativos que enriquezcan la formación integral de los estudiantes.",
+          foto: "https://via.placeholder.com/100/A31414/FFFFFF?text=SR"
+        },
+        {
+          nombre: "Andrés Delgado",
+          propuesta: "Implementar un programa de reciclaje integral en el colegio, con puntos de recolección diferenciados y jornadas de concientización ambiental. Crear una cultura ecológica institucional que incluya huertos escolares, reducción de residuos y educación ambiental transversal en todas las áreas académicas.",
+          foto: "https://via.placeholder.com/100/A31414/FFFFFF?text=AD"
+        }
+      ],
+      contralor: [
+        {
+          nombre: "Miguel Álvarez",
+          propuesta: "Asegurar el buen uso del presupuesto escolar a través de la publicación trimestral de informes de gastos y la creación de un comité de veeduría estudiantil. Garantizar la transparencia en el manejo de recursos institucionales y promover la participación estudiantil en el control y seguimiento de las inversiones del colegio.",
+          foto: "https://via.placeholder.com/100/A31414/FFFFFF?text=MA"
+        }
+      ]
+    };
+
+    function cargarCandidatos(cargo) {
+      const contenedor = document.querySelector(`#${cargo} .candidatos-grid`);
+      contenedor.innerHTML = '';
+      
+      candidatos[cargo].forEach(candidato => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${candidato.foto}" alt="Foto de ${candidato.nombre}">
+          <h4>${candidato.nombre}</h4>
+          <p>${candidato.propuesta}</p>
+        `;
+        contenedor.appendChild(card);
+      });
+    }
+
+    function mostrar(cargo) {
+      // Ocultar todas las secciones
+      document.querySelectorAll('.seccion').forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      // Quitar clase active de todos los botones
+      document.querySelectorAll('.tabs button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Mostrar sección seleccionada
+      const seccionActiva = document.getElementById(cargo);
+      if (seccionActiva) {
+        seccionActiva.classList.add('active');
+        // Cargar candidatos solo cuando se selecciona
+        cargarCandidatos(cargo);
+      }
+
+      // Activar botón correspondiente
+      const botonActivo = document.getElementById(`btn-${cargo}`);
+      if (botonActivo) {
+        botonActivo.classList.add('active');
+      }
+    }
+
+    // Al cargar la página, no mostrar ninguna sección por defecto
+    document.addEventListener('DOMContentLoaded', () => {
+      // Solo se cargarán las propuestas cuando el usuario haga clic en un botón
+      console.log('Página cargada. Seleccione un cargo para ver las propuestas.');
+    });
+  </script>
+</body>
+</html>

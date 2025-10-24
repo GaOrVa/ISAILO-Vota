@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestionar Tarjetones</title>
+  <link rel="stylesheet" href="../static/css/agregartarjetones.css">
+
+</head>
+<body>
+
+<!-- Contenedor de alertas -->
+<div id="alert-container" class="alert-container"></div>
+
+<div class="container">
+  <h2 id="main-title"> Gestión de Tarjetones</h2>
+  
+  <!-- Loading spinner -->
+  <div id="loading" class="loading" style="display: none;">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div>
+  
+  <!-- Menú principal -->
+  <div id="main-menu" class="menu-buttons" style="display: flex;">
+    <button class="menu-btn" onclick="showRegisterForm()">
+       Agregar Tarjetón
+    </button>
+    <button class="menu-btn" onclick="showTarjetonesList()">
+       Ver Tarjetones
+    </button>
+  </div>
+
+  <!-- Formulario de registro -->
+  <div id="register-form" class="form-section" style="display: none;">
+    <form onsubmit="registerTarjeton(event)">
+      <div class="form-group">
+        <label for="candidato_id">Candidato:</label>
+        <select id="candidato_id" name="candidato_id" required>
+          <option value="">Cargando candidatos...</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="numero_tarjeton">Número de Tarjetón:</label>
+        <input type="number" id="numero_tarjeton" name="numero_tarjeton" min="1" max="10" placeholder="Ej: 1, 2, 3" required>
+        <small style="color: #666; display: block; margin-top: 5px;">
+           Cada cargo tiene numeración independiente (1, 2, 3...)
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="cargo">Cargo:</label>
+        <select id="cargo" name="cargo" required>
+          <option value="">Selecciona el cargo</option>
+          <option value="personero">Personero Estudiantil</option>
+          <option value="contralor">Contralor Estudiantil</option>
+          <option value="cabildante">Cabildante Estudiantil</option>
+        </select>
+      </div>
+
+      <button type="submit">Registrar Tarjetón</button>
+    </form>
+    <button class="back-btn" onclick="showMainMenu()"> Volver al Menú</button>
+  </div>
+
+  <!-- Lista de tarjetones -->
+  <div id="tarjetones-list" class="tarjetones-list" style="display: none;">
+    <!-- Barra de búsqueda -->
+    <div class="search-container" style="margin-bottom: 20px;">
+      <input 
+        type="text" 
+        id="search-box" 
+        class="search-box" 
+        placeholder=" Buscar por nombre, slogan, número..."
+        oninput="searchTarjetones()"
+        style="width: 100%; padding: 12px; border: 2px solid rgba(163, 20, 20, 0.3); border-radius: 8px;"
+      >
+    </div>
+    
+    <!-- Contador de resultados -->
+    <div id="results-counter" class="results-counter" style="margin-bottom: 15px; color: #A31414; font-weight: bold;"></div>
+    
+    <div id="tarjetones-container" class="tarjetones-container">
+      <!-- Los tarjetones se generarán dinámicamente aquí -->
+      <div class="no-tarjetones">No hay tarjetones registrados</div>
+    </div>
+    <button class="back-btn" onclick="showMainMenu()"> Volver al Menú</button>
+  </div>
+
+  <!-- Formulario de edición -->
+  <div id="edit-form" class="edit-form" style="display: none;">
+    <form onsubmit="updateTarjeton(event)">
+      <input type="hidden" id="edit-id">
+      
+      <div class="form-group">
+        <label for="edit-candidato_id">Candidato:</label>
+        <select id="edit-candidato_id" name="candidato_id" required>
+          <option value="">Cargando candidatos...</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-numero_tarjeton">Número de Tarjetón:</label>
+        <input type="number" id="edit-numero_tarjeton" name="numero_tarjeton" min="1" max="10" placeholder="Ej: 1, 2, 3" required>
+        <small style="color: #666; display: block; margin-top: 5px;">
+           Cada cargo tiene numeración independiente (1, 2, 3...)
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-cargo">Cargo:</label>
+        <select id="edit-cargo" name="cargo" required>
+          <option value="">Selecciona el cargo</option>
+          <option value="personero">Personero Estudiantil</option>
+          <option value="contralor">Contralor Estudiantil</option>
+          <option value="cabildante">Cabildante Estudiantil</option>
+        </select>
+      </div>
+
+      <button type="submit">Actualizar Tarjetón</button>
+    </form>
+    <button class="back-btn" onclick="showTarjetonesList()"> Volver a la Lista</button>
+  </div>
+</div>
+
+<script src="../static/js/agregartarjetones.js"></script>
+
+</body>
+</html>

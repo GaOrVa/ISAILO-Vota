@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resultados de Votación</title>
+  <link rel="stylesheet" href="new.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Resultados de Votación</h2>
+  <div id="resultados-container"></div>
+  <a href="index.html">Volver al Menú</a>
+</div>
+
+<script>
+  const cargos = ["personería", "contraloría", "cabildante"];
+  const candidatos = [
+    { nombre: "Ana Gómez", cargo: "personería", votos: 18 },
+    { nombre: "Juan López", cargo: "personería", votos: 22 },
+    { nombre: "Carlos Ríos", cargo: "contraloría", votos: 15 },
+    { nombre: "Luisa Fernández", cargo: "contraloría", votos: 27 },
+    { nombre: "María Torres", cargo: "cabildante", votos: 30 },
+    { nombre: "Andrés Pérez", cargo: "cabildante", votos: 20 }
+  ];
+
+  const contenedor = document.getElementById("resultados-container");
+
+  cargos.forEach(cargo => {
+    const section = document.createElement("div");
+    section.className = "cargo-section";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = `Resultados para ${cargo}`;
+    section.appendChild(titulo);
+
+    const tabla = document.createElement("table");
+    tabla.innerHTML = `
+      <thead>
+        <tr>
+          <th>Nombre del Candidato</th>
+          <th>Votos</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${candidatos.filter(c => c.cargo === cargo)
+          .map(c => `
+            <tr>
+              <td>${c.nombre}</td>
+              <td>${c.votos}</td>
+            </tr>
+          `).join('')}
+      </tbody>
+    `;
+    section.appendChild(tabla);
+    contenedor.appendChild(section);
+  });
+</script>
+
+</body>
+</html>

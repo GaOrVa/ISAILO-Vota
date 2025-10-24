@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestionar Estudiantes</title>
+  <link rel="stylesheet" href="../static/css/gestionar_estudiantes.css">
+</head>
+<body>
+
+<div class="container">
+  <h2 id="main-title">Gestión de Estudiantes</h2>
+  
+  <!-- Mensajes de alerta -->
+  <div id="alert-container"></div>
+  
+  <!-- Loading spinner -->
+  <div id="loading" class="loading" style="display: none;">
+    <div class="spinner"></div>
+    Cargando...
+  </div>
+  
+  <!-- Menú principal -->
+  <div id="main-menu" class="menu-buttons" style="display: flex;">
+    <button class="menu-btn" onclick="showRegisterForm()">
+       Registrar Estudiante
+    </button>
+    <button class="menu-btn" onclick="showStudentsList()">
+       Consultar y Editar Estudiantes
+    </button>
+  </div>
+
+  <!-- Formulario de registro -->
+  <div id="register-form" class="form-section">
+    <form onsubmit="registerStudent(event)">
+      <div class="form-group">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ingresa el nombre del estudiante" required>
+      </div>
+
+      <div class="form-group">
+        <label for="apellido">Apellido:</label>
+        <input type="text" id="apellido" name="apellido" placeholder="Ingresa el apellido del estudiante" required>
+      </div>
+
+      <div class="form-group">
+        <label for="grado">Grado:</label>
+        <input type="text" id="grado" name="grado" placeholder="Ej: 9°, 10°, 11°" required>
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo Electrónico:</label>
+        <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+      </div>
+
+      <button type="submit">Registrar Estudiante</button>
+    </form>
+    <button class="action-btn back-btn" onclick="showMainMenu()"> Volver al Menú</button>
+  </div>
+
+  <!-- Lista de estudiantes -->
+  <div id="students-list" class="students-list">
+    <!-- Barra de búsqueda -->
+    <div class="search-container">
+      <input 
+        type="text" 
+        id="search-box" 
+        class="search-box" 
+        placeholder=" Buscar por nombre, apellido, grado o correo..."
+        oninput="searchStudents()"
+      >
+      <span class="search-icon"></span>
+    </div>
+    
+    <!-- Contador de resultados -->
+    <div id="results-counter" class="results-counter"></div>
+    
+    <div id="students-container" class="students-container">
+      <!-- La tabla se generará dinámicamente aquí -->
+      <div class="no-students">No hay estudiantes registrados</div>
+    </div>
+    <button class="action-btn back-btn" onclick="showMainMenu()"> Volver al Menú</button>
+  </div>
+
+  <!-- Formulario de edición -->
+  <div id="edit-form" class="edit-form">
+    <form onsubmit="updateStudent(event)">
+      <input type="hidden" id="edit-id">
+      
+      <div class="form-group">
+        <label for="edit-nombre">Nombre:</label>
+        <input type="text" id="edit-nombre" name="nombre" placeholder="Ingresa el nombre del estudiante" required>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-apellido">Apellido:</label>
+        <input type="text" id="edit-apellido" name="apellido" placeholder="Ingresa el apellido del estudiante" required>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-grado">Grado:</label>
+        <input type="text" id="edit-grado" name="grado" placeholder="Ej: 9°, 10°, 11°" required>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-correo">Correo Electrónico:</label>
+        <input type="email" id="edit-correo" name="correo" placeholder="ejemplo@correo.com" required>
+      </div>
+
+      <button type="submit">Actualizar Estudiante</button>
+    </form>
+    <button class="action-btn back-btn" onclick="showStudentsList()"> Volver a la Lista</button>
+  </div>
+</div>
+
+<script src="../static/js/gestionar_estudiantes.js"></script>
+
+</body>
+</html
+
+
+
+
+

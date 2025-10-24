@@ -1,0 +1,280 @@
+ body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Container base */
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    /* Títulos principales */
+    h1 {
+      text-align: center;
+      color: #A31414;
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    h2 {
+      text-align: center;
+      color: #A31414;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Mensaje de instrucciones */
+    .instruction-message {
+      background-color: #fff5f5;
+      border: 2px solid #A31414;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 30px 0;
+      text-align: center;
+      color: #A31414;
+      font-weight: bold;
+      font-size: 16px;
+      box-shadow: 0 2px 5px rgba(163, 20, 20, 0.1);
+    }
+
+    /* Botones de cargos principales */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+
+    .tabs button {
+      padding: 15px 30px;
+      border: 2px solid #A31414;
+      border-radius: 8px;
+      background-color: transparent;
+      color: #A31414;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      min-width: 140px;
+    }
+
+    .tabs button:hover {
+      background-color: #A31414;
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(163, 20, 20, 0.3);
+    }
+
+    .tabs button.active {
+      background-color: #A31414;
+      color: white;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    }
+
+    /* Secciones de propuestas */
+    .seccion {
+      display: none;
+      margin-top: 40px;
+      padding: 30px;
+      background-color: #fcfcfc;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .seccion.active {
+      display: block;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .seccion h3 {
+      color: #A31414;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 24px;
+      font-weight: bold;
+      border-bottom: 2px solid #A31414;
+      padding-bottom: 10px;
+    }
+
+    /* Grid de candidatos */
+    .candidatos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    /* Tarjetas de candidatos - estilo más serio */
+    .card {
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 25px;
+      text-align: center;
+      background-color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #A31414, #8B0000);
+      border-radius: 10px 10px 0 0;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(163, 20, 20, 0.15);
+      border-color: #A31414;
+    }
+
+    .card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #A31414;
+      box-shadow: 0 2px 8px rgba(163, 20, 20, 0.2);
+    }
+
+    .card h4 {
+      color: #A31414;
+      margin-bottom: 15px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .card p {
+      color: #444;
+      font-size: 15px;
+      line-height: 1.6;
+      text-align: justify;
+      margin: 0;
+    }
+
+    /* Botón de regreso */
+    .back-link {
+      display: inline-block;
+      margin: 40px auto 0;
+      padding: 12px 25px;
+      color: #A31414;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      border: 2px solid #A31414;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      text-align: center;
+      width: fit-content;
+      display: block;
+    }
+
+    .back-link:hover {
+      background-color: #A31414;
+      color: white;
+      text-decoration: none;
+      transform: scale(1.05);
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .tabs {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .tabs button {
+        width: 100%;
+        max-width: 250px;
+        padding: 12px 20px;
+        font-size: 14px;
+      }
+
+      .candidatos-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .card h4 {
+        font-size: 18px;
+      }
+
+      .card p {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        margin: 10px;
+        padding: 15px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .instruction-message {
+        padding: 15px;
+        font-size: 14px;
+      }
+
+      .tabs button {
+        padding: 10px 15px;
+        font-size: 13px;
+      }
+
+      .card {
+        padding: 15px;
+      }
+
+      .card img {
+        width: 80px;
+        height: 80px;
+      }
+
+      .card h4 {
+        font-size: 16px;
+      }
+
+      .card p {
+        font-size: 13px;
+      }
+    }

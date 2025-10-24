@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistema de Votación</title>
+  <link rel="stylesheet" href="../static/css/sistema_votacion.css">
+</head>
+<body>
+
+<!-- Contenedor de alertas (AGREGADO) -->
+<div id="alert-container" class="alert-container"></div>
+
+<div class="container">
+  <h2 id="main-title"> Sistema de Votación Estudiantil</h2>
+  
+  <!-- Loading spinner -->
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div>
+  
+  <!-- Menú principal -->
+  <div id="main-menu" class="menu-buttons">
+    <button class="menu-btn" onclick="showVotingForm()">
+       Realizar Votación
+    </button>
+    <button class="menu-btn" onclick="showResults()">
+       Ver Resultados
+    </button>
+    <button class="menu-btn" onclick="showCandidates()">
+       Ver Candidatos
+    </button>
+  </div>
+
+  <!-- Formulario de votación -->
+  <div id="voting-form" class="form-section">
+    <div class="voting-instructions">
+      <p><strong> Instrucciones:</strong> Selecciona UN candidato para cada cargo. Tu voto es secreto y no puede ser modificado una vez enviado.</p>
+    </div>
+
+    <form id="vote-form" onsubmit="submitVote(event)">
+      <!-- Cargo 1: Personero -->
+      <div class="cargo-section">
+        <h3 class="cargo-title"> PERSONERO ESTUDIANTIL</h3>
+        <div class="candidates-grid" id="personero-candidates">
+          <!-- Se llenarán dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Cargo 2: Contralor -->
+      <div class="cargo-section">
+        <h3 class="cargo-title"> CONTRALOR ESTUDIANTIL</h3>
+        <div class="candidates-grid" id="contralor-candidates">
+          <!-- Se llenarán dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Cargo 3: Cabildante -->
+      <div class="cargo-section">
+        <h3 class="cargo-title"> CABILDANTE ESTUDIANTIL</h3>
+        <div class="candidates-grid" id="cabildante-candidates">
+          <!-- Se llenarán dinámicamente -->
+        </div>
+      </div>
+
+      <div class="vote-summary" id="vote-summary" style="display: none;">
+        <h4> Resumen de tu voto:</h4>
+        <div id="summary-content"></div>
+      </div>
+
+      <button type="submit" id="submit-vote-btn" disabled>Confirmar Voto</button>
+    </form>
+    <button class="back-btn" onclick="showMainMenu()"> Volver al Menú</button>
+  </div>
+
+  <!-- Vista de candidatos -->
+  <div id="candidates-view" class="candidates-view">
+    <div id="candidates-container">
+      <!-- Se llenarán dinámicamente -->
+    </div>
+    <button class="back-btn" onclick="showMainMenu()"> Volver al Menú</button>
+  </div>
+
+  <!-- Vista de resultados -->
+  <div id="results-view" class="results-view">
+    <div class="results-header">
+      <h3> Resultados de Votación</h3>
+      <div id="total-votes" class="total-votes"></div>
+    </div>
+    <div id="results-container">
+      <!-- Se llenarán dinámicamente -->
+    </div>
+    <button class="back-btn" onclick="showMainMenu()"> Volver al Menú</button>
+  </div>
+</div>
+
+<script src="../static/js/sistema_votacion.js"></script>
+
+</body>
+</html>

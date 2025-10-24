@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil del Estudiante</title>
+   <link rel="stylesheet" href="css/new.css">
+</head>
+      <link rel="icon" href="C:\Users\STUDENT\Downloads\escudoisailo.png">
+<body>
+
+  <div class="container">
+    <h2>Perfil del Estudiante</h2>
+    <div class="perfil">
+      <img id="foto-estudiante" src= C:\Users\STUDENT\Documents\pagina\img\images.jfif >
+      <div class="info" id="info-estudiante">
+        <!-- Datos cargados con JS -->
+      </div>
+    </div>
+    <a href="index.html">Volver al Menú</a>
+  </div>
+
+  <script>
+    // Datos simulados
+    const estudiante = {
+      nombre: "Carlos Rodríguez",
+      grado: "11°",
+      documento: "123456789",
+      correo: "carlos.rodriguez@colegio.edu.co",
+      foto: "https://via.placeholder.com/120"
+    };
+
+    document.getElementById("foto-estudiante").src = estudiante.foto;
+
+    const info = `
+      <p><span>Nombre:</span> ${estudiante.nombre}</p>
+      <p><span>Grado:</span> ${estudiante.grado}</p>
+      <p><span>Documento:</span> ${estudiante.documento}</p>
+      <p><span>Correo:</span> ${estudiante.correo}</p>
+    `;
+
+    document.getElementById("info-estudiante").innerHTML = info;
+  </script>
+
+</body>
+</html>
